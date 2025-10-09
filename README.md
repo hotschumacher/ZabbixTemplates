@@ -27,11 +27,11 @@ Template SNMP completo para **controladoras faciais Control iD**, ideal para cat
 | Campo | Informação |
 |:-------|:------------|
 | **Nome** | Fernando Schaulin Schumacher |
-| **Cargo** | Analista de Suporte Sênior — Ilpea do Brasil |
+
 | **Local** | Joinville, SC 🇧🇷 |
 | **LinkedIn** | [linkedin.com/in/fernando-schaulin](https://www.linkedin.com/in/fernando-schaulin) |
 | **GitHub** | [hotschumacher](https://github.com/hotschumacher) |
-| **Website** | [www.ilpea.com.br](https://www.ilpea.com.br) |
+
 
 ---
 
@@ -64,7 +64,7 @@ Toda contribuição será bem-vinda para fortalecer a comunidade brasileira de Z
 Entre em contato por:
 - **Teams / WhatsApp corporativo**
 - **E-mail:** hotschumacher@gmail.com 
-- **GitHub Discussions:** [hotschumacher/community-templates](https://github.com/hotschumacher/community-templates)
+
 
 ---
 
