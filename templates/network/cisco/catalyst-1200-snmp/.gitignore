@@ -1,0 +1,7 @@
+*.walk.txt
+*.pcap
+*.log
+inventory/
+walks/
+secrets/
+.env

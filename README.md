@@ -1,72 +1,48 @@
-### 🧩 [Control iD — Catraca Facial SNMP](./ControlID_CatracaFacial_SNMP.xml)
-Template SNMP completo para **controladoras faciais Control iD**, ideal para catracas de estacionamento ou controle de acesso físico.
+# Zabbix Templates
 
-**Recursos monitorados:**
-- CPU, temperatura e carga do sistema  
-- Versão de firmware, data/hora e NTP  
-- Contagem e tipos de autenticação (facial, cartão, PIN)  
-- Alarmes físicos (porta, violação, acesso forçado, buzzer)  
-- Estado online/offline e licença Pro  
+Colecao de templates Zabbix customizados para monitoramento SNMP, rede, seguranca e infraestrutura.
 
-📊 Inclui gráficos, triggers e pré-processamento automático.  
-🔗 Baseado na MIB oficial: `CONTROLID-MIB`.
+Este repositorio organiza os templates por categoria para facilitar importacao, manutencao e reutilizacao pela comunidade.
 
-<img width="1840" height="720" alt="image" src="https://github.com/user-attachments/assets/34f0f3f1-b9e0-4ecf-a8a6-526eef1c1c3f" />
+## Templates Disponiveis
 
+| Categoria | Template | Versao Zabbix | Caminho |
+| --- | --- | --- | --- |
+| Rede / Cisco | Cisco Catalyst 1200 SNMP | 7.4 | [`templates/network/cisco/catalyst-1200-snmp`](templates/network/cisco/catalyst-1200-snmp) |
+| Controle de acesso | Control iD Catraca Facial SNMP | 7.4 | [`templates/access-control/controlid/catraca-facial-snmp`](templates/access-control/controlid/catraca-facial-snmp) |
 
-## 🚀 Em desenvolvimento
+## Padrao Do Repositorio
 
-- Templates para **Fortigate**, **Switches Cisco**, **Servidores Windows (via Zabbix Agent 2)**  
-- Integração com **Zabbix Discovery Rules**, **Low Level Discovery (LLD)** e alertas otimizados.  
-- Novos templates para sensores ambientais, SNMPv3 e IoT corporativo.
+Cada template deve ter sua propria pasta com:
 
----
+- `README.md` com descricao, compatibilidade e instrucoes de importacao.
+- Arquivo do template Zabbix em XML ou YAML.
+- `docs/` quando houver referencia de OIDs, MIBs ou comportamento validado.
+- `CHANGELOG.md` quando houver controle de versao do template.
 
-## 💼 Autor
+## Templates Em Desenvolvimento
 
-| Campo | Informação |
-|:-------|:------------|
-| **Nome** | Fernando Schaulin Schumacher |
+- Fortigate
+- Switches Cisco adicionais
+- Servidores Windows via Zabbix Agent 2
+- Sensores ambientais SNMP
+- Templates com foco em SNMPv3
 
-| **Local** | Joinville, SC 🇧🇷 |
-| **LinkedIn** | [linkedin.com/in/fernando-schaulin](https://www.linkedin.com/in/fernando-schaulin) |
-| **GitHub** | [hotschumacher](https://github.com/hotschumacher) |
+## Ferramentas E Tecnologias
 
+- Zabbix 7.4+
+- SNMP
+- Low Level Discovery (LLD)
+- IF-MIB, ENTITY-MIB e MIBs de fabricantes
+- Automacao de monitoramento e observabilidade
 
----
+## Autor
 
-## 🧰 Ferramentas & Tecnologias
+Fernando Schaulin Schumacher
 
-- 🧩 **Zabbix 7.4+**
-- 🖥️ **Hyper-V** e **Windows Server**
-- 🌐 **Fortigate Firewall / Cisco Switches**
-- 💾 **PostgreSQL / Linux / PowerShell**
-- 🛠️ **Automação de monitoramento e templates SNMP**
+- GitHub: [hotschumacher](https://github.com/hotschumacher)
+- LinkedIn: [linkedin.com/in/fernando-schaulin](https://www.linkedin.com/in/fernando-schaulin)
 
----
+## Licenca
 
-## 🧾 Licença
-
-Este repositório é distribuído sob a licença **MIT** —  
-Você pode usar, modificar e redistribuir livremente, desde que mantenha a referência ao autor original.
-
----
-
-## 🤝 Contribuições
-
-Sinta-se à vontade para abrir *issues*, enviar *pull requests* ou sugerir novos templates.  
-Toda contribuição será bem-vinda para fortalecer a comunidade brasileira de Zabbix! 💪
-
----
-
-### 📬 Contato
-> 💬 Dúvidas técnicas ou colaboração?  
-Entre em contato por:
-- **Teams / WhatsApp corporativo**
-- **E-mail:** hotschumacher@gmail.com 
-
-
----
-
-🧾 *“Monitorar é antecipar problemas — automatizar é ganhar tempo.”*  
-— *Fernando S. Schumacher*
+Este repositorio e distribuido sob a licenca MIT. Use, modifique e redistribua livremente mantendo a referencia ao autor original.

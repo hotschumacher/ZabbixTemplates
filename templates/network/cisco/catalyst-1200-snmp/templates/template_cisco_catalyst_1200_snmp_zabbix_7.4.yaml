@@ -1,0 +1,810 @@
+zabbix_export:
+  version: '7.4'
+  template_groups:
+  - uuid: 4f5b20a92c3b4a5dbd5a68a5cb9c0001
+    name: Templates/Network devices
+  templates:
+  - uuid: 9a8e8b0fbd1a48d7b070e75c12000001
+    template: Template Cisco Catalyst 1200 SNMP
+    name: Template Cisco Catalyst 1200 SNMP
+    description: 'Community template for Cisco Catalyst 1200 Smart Switches via SNMP v2c/v3-compatible SNMP agent.
+
+      Template version: 2.0.
+
+      Validated with Cisco Catalyst C1200-48T-4G, firmware 4.1.9.85, sysObjectID 1.3.6.1.4.1.9.1.3219.
+
+      Uses standard SNMPv2-MIB, IF-MIB, ENTITY-MIB and Cisco Small Business/Catalyst 1200 enterprise OIDs.
+
+      Designed for inventory, environmental health, interface traffic/errors and operational-security dashboards.
+
+      '
+    groups:
+    - name: Templates/Network devices
+    macros:
+    - macro: '{$SNMP_COMMUNITY}'
+      value: CHANGE_ME_READ_ONLY
+      description: Set this macro at host or host group level. Do not keep real SNMP communities in public templates.
+    - macro: '{$CISCO.C1200.TEMP.WARN}'
+      value: '55'
+      description: Temperatura em Celsius para alerta preventivo.
+    - macro: '{$CISCO.C1200.TEMP.HIGH}'
+      value: '65'
+      description: Temperatura em Celsius para alerta alto.
+    - macro: '{$CISCO.C1200.REBOOT.MIN.UPTIME}'
+      value: 10m
+      description: Uptime abaixo deste valor indica reinicializacao recente.
+    - macro: '{$CISCO.C1200.IF.ERRORS.WARN}'
+      value: '5'
+      description: Erros por segundo para alerta preventivo em interfaces.
+    - macro: '{$CISCO.C1200.IF.UTIL.WARN}'
+      value: '85'
+      description: Percentual de uso de interface considerado alto.
+    - macro: '{$CISCO.C1200.HTTP.ALLOWED}'
+      value: '0'
+      description: Definir 1 se HTTP aberto for aceito. Padrao 0 por seguranca.
+    items:
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000101
+      name: 'Cisco: descricao do equipamento'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.2.1.1.1.0
+      key: cisco.c1200.system.descr
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: TEXT
+      description: Descricao SNMP do equipamento.
+      tags:
+      - tag: componente
+        value: inventario
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000102
+      name: 'Cisco: sysObjectID'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.2.1.1.2.0
+      key: cisco.c1200.system.objectid
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: TEXT
+      description: OID de produto. Para C1200-48T-4G deve ser 1.3.6.1.4.1.9.1.3219.
+      tags:
+      - tag: componente
+        value: inventario
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000103
+      name: 'Cisco: modelo'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.2.1.47.1.1.1.1.13.67109120
+      key: cisco.c1200.model
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: TEXT
+      inventory_link: MODEL
+      description: Modelo fisico reportado pela ENTITY-MIB.
+      tags:
+      - tag: componente
+        value: inventario
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000104
+      name: 'Cisco: numero de serie'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.2.1.47.1.1.1.1.11.67109120
+      key: cisco.c1200.serial
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: TEXT
+      inventory_link: SERIALNO_A
+      description: Numero de serie do chassi.
+      tags:
+      - tag: componente
+        value: inventario
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000105
+      name: 'Cisco: PID/VID'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.9.6.1.101.2.11.1.0
+      key: cisco.c1200.pidvid
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: TEXT
+      description: Versao de hardware/PID VID reportada pelo equipamento.
+      tags:
+      - tag: componente
+        value: inventario
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000106
+      name: 'Cisco: MAC base'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.9.6.1.101.2.12.0
+      key: cisco.c1200.base.mac
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: TEXT
+      inventory_link: MACADDRESS_A
+      description: MAC base do switch.
+      tags:
+      - tag: componente
+        value: inventario
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000107
+      name: 'Cisco: firmware ativo'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.9.6.1.101.2.4.0
+      key: cisco.c1200.firmware.active
+      delay: 1h
+      history: 30d
+      trends: '0'
+      value_type: TEXT
+      inventory_link: SOFTWARE
+      description: Versao de firmware ativa.
+      tags:
+      - tag: componente
+        value: firmware
+      triggers:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000201
+        expression: last(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.firmware.active,#1)<>last(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.firmware.active,#2)
+        name: 'Cisco Catalyst 1200: firmware ativo alterado'
+        priority: INFO
+        description: A versao de firmware mudou. Registrar manutencao, validar release notes e conformidade.
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000108
+      name: 'Cisco: firmware alternativo'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.9.6.1.101.2.16.1.1.5.1
+      key: cisco.c1200.firmware.standby
+      delay: 1h
+      history: 30d
+      trends: '0'
+      value_type: TEXT
+      description: Versao da imagem nao ativa.
+      tags:
+      - tag: componente
+        value: firmware
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000109
+      name: 'Cisco: imagem ativa'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.9.6.1.101.2.16.1.1.2.1
+      key: cisco.c1200.image.active
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: TEXT
+      description: Arquivo da imagem ativa no flash.
+      tags:
+      - tag: componente
+        value: firmware
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000110
+      name: 'Cisco: uptime SNMP'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.2.1.1.3.0
+      key: cisco.c1200.system.uptime
+      delay: 1m
+      history: 30d
+      trends: 365d
+      units: uptime
+      description: Tempo desde a ultima inicializacao do switch. Usado para detectar reboot inesperado.
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.01'
+      tags:
+      - tag: componente
+        value: disponibilidade
+      triggers:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000202
+        expression: last(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.system.uptime)<{$CISCO.C1200.REBOOT.MIN.UPTIME}
+        name: 'Cisco Catalyst 1200: switch reiniciou recentemente'
+        priority: WARNING
+        description: O uptime do equipamento esta muito baixo. Validar queda de energia, reboot manual, firmware ou falha fisica.
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000111
+      name: 'Cisco: temperatura da unidade'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.9.6.1.101.53.15.1.10.1
+      key: cisco.c1200.unit.temperature
+      delay: 1m
+      history: 30d
+      trends: 365d
+      units: C
+      description: Temperatura principal da unidade conforme CISCOSB-physdescription::rlPhdUnitEnvParamTempSensorValue.
+      tags:
+      - tag: componente
+        value: temperatura
+      triggers:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000203
+        expression: avg(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.unit.temperature,5m)>{$CISCO.C1200.TEMP.WARN}
+        name: 'Cisco Catalyst 1200: temperatura elevada'
+        priority: WARNING
+        description: Temperatura acima do limite preventivo por 5 minutos. Verificar fluxo de ar, organizacao do rack e climatizacao.
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000204
+        expression: avg(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.unit.temperature,5m)>{$CISCO.C1200.TEMP.HIGH}
+        name: 'Cisco Catalyst 1200: temperatura critica'
+        priority: HIGH
+        description: Temperatura acima do limite alto por 5 minutos. Tratar como risco de indisponibilidade.
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000112
+      name: 'Cisco: limite de temperatura para alerta'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.9.6.1.101.53.15.1.12.1
+      key: cisco.c1200.unit.temperature.warning.threshold
+      delay: 1h
+      history: 30d
+      trends: 365d
+      units: C
+      description: Limite de temperatura de warning reportado pelo proprio switch.
+      tags:
+      - tag: componente
+        value: temperatura
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000113
+      name: 'Cisco: limite de temperatura critica'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.9.6.1.101.53.15.1.13.1
+      key: cisco.c1200.unit.temperature.critical.threshold
+      delay: 1h
+      history: 30d
+      trends: 365d
+      units: C
+      description: Limite critico de temperatura reportado pelo proprio switch.
+      tags:
+      - tag: componente
+        value: temperatura
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000114
+      name: 'Cisco: status termico geral'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.9.6.1.101.53.15.1.16.1
+      key: cisco.c1200.unit.temperature.status
+      delay: 1m
+      history: 30d
+      trends: '0'
+      valuemap:
+        name: Cisco Catalyst 1200 temperature monitor status
+      description: 'Status termico geral da unidade. Normal esperado: ok(1).'
+      tags:
+      - tag: componente
+        value: temperatura
+      triggers:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000205
+        expression: last(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.unit.temperature.status)>1
+        name: 'Cisco Catalyst 1200: status termico anormal'
+        priority: HIGH
+        description: O switch reportou temperatura acima de threshold ou critica pela propria MIB do fabricante.
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000115
+      name: 'Cisco: velocidade do ventilador principal'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.9.6.1.101.53.15.1.18.1
+      key: cisco.c1200.fan1.speed
+      delay: 1m
+      history: 30d
+      trends: 365d
+      units: RPM
+      description: Rotacao do ventilador principal em RPM conforme MIB do fabricante.
+      tags:
+      - tag: componente
+        value: ventilador
+      triggers:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000206
+        expression: max(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.fan1.speed,5m)=0
+        name: 'Cisco Catalyst 1200: ventilador principal sem rotacao'
+        priority: HIGH
+        description: O ventilador principal ficou em 0 RPM por 5 minutos. Validar fisicamente o switch.
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000116
+      name: 'Cisco: LED de sistema'
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.9.6.1.101.83.8.0
+      key: cisco.c1200.system.led
+      delay: 1m
+      history: 30d
+      trends: '0'
+      valuemap:
+        name: Cisco Catalyst 1200 system LED
+      description: Cor/estado do LED de sistema. Ajuda no dashboard de saude visual do equipamento.
+      tags:
+      - tag: componente
+        value: saude
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000117
+      name: 'Cisco: servico HTTPS'
+      type: SIMPLE
+      key: net.tcp.service[https]
+      delay: 1m
+      history: 30d
+      trends: '0'
+      valuemap:
+        name: Service state
+      description: Disponibilidade da interface HTTPS do switch.
+      tags:
+      - tag: componente
+        value: servico
+      triggers:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000207
+        expression: max(/Template Cisco Catalyst 1200 SNMP/net.tcp.service[https],5m)=0
+        name: 'Cisco Catalyst 1200: HTTPS indisponivel'
+        priority: WARNING
+        description: A interface HTTPS nao respondeu por 5 minutos a partir do Zabbix.
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000118
+      name: 'Cisco: servico SSH'
+      type: SIMPLE
+      key: net.tcp.service[ssh]
+      delay: 1m
+      history: 30d
+      trends: '0'
+      valuemap:
+        name: Service state
+      description: Disponibilidade do acesso SSH do switch.
+      tags:
+      - tag: componente
+        value: servico
+      triggers:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000208
+        expression: max(/Template Cisco Catalyst 1200 SNMP/net.tcp.service[ssh],5m)=0
+        name: 'Cisco Catalyst 1200: SSH indisponivel'
+        priority: WARNING
+        description: O SSH nao respondeu por 5 minutos a partir do Zabbix.
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000119
+      name: 'Cisco: servico Telnet'
+      type: SIMPLE
+      key: net.tcp.service[tcp,,23]
+      delay: 5m
+      history: 30d
+      trends: '0'
+      valuemap:
+        name: Service state
+      description: Telnet deve permanecer fechado por seguranca.
+      tags:
+      - tag: componente
+        value: seguranca
+      triggers:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000209
+        expression: last(/Template Cisco Catalyst 1200 SNMP/net.tcp.service[tcp,,23])=1
+        name: 'Cisco Catalyst 1200: Telnet aberto'
+        priority: HIGH
+        description: Telnet respondeu no switch. Recomendo manter desabilitado por seguranca e conformidade.
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000120
+      name: 'Cisco: servico HTTP'
+      type: SIMPLE
+      key: net.tcp.service[http]
+      delay: 5m
+      history: 30d
+      trends: '0'
+      valuemap:
+        name: Service state
+      description: HTTP aberto deve ser uma excecao controlada. Preferir HTTPS.
+      tags:
+      - tag: componente
+        value: seguranca
+      triggers:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000210
+        expression: last(/Template Cisco Catalyst 1200 SNMP/net.tcp.service[http])=1 and {$CISCO.C1200.HTTP.ALLOWED}=0
+        name: 'Cisco Catalyst 1200: HTTP aberto'
+        priority: WARNING
+        description: HTTP respondeu no switch. Se nao for necessario, manter apenas HTTPS.
+    discovery_rules:
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000301
+      name: 'Cisco: discovery de ventiladores'
+      type: SNMP_AGENT
+      snmp_oid: discovery[{#FANNAME},1.3.6.1.4.1.9.6.1.101.83.1.1.1.2]
+      key: cisco.c1200.fan.discovery
+      delay: 6h
+      description: Descobre ventiladores expostos pelo OID ambiental Cisco Small Business/Catalyst 1200.
+      item_prototypes:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000401
+        name: 'Ventilador {#FANNAME}: status'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.4.1.9.6.1.101.83.1.1.1.3.{#SNMPINDEX}
+        key: cisco.c1200.fan.status[{#SNMPINDEX}]
+        delay: 1m
+        history: 30d
+        trends: '0'
+        valuemap:
+          name: Cisco Catalyst 1200 environmental status
+        description: 'Status operacional do ventilador. Valor normal observado: 1.'
+        tags:
+        - tag: componente
+          value: ventilador
+        trigger_prototypes:
+        - uuid: 9a8e8b0fbd1a48d7b070e75c12000501
+          expression: last(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.fan.status[{#SNMPINDEX}])<>1
+          name: Ventilador {#FANNAME} com status anormal
+          priority: HIGH
+          description: "O ventilador saiu do estado normal. Validar temperatura, ru\xEDdo, fonte e necessidade de manutencao."
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000302
+      name: 'Cisco: discovery de fontes'
+      type: SNMP_AGENT
+      snmp_oid: discovery[{#PSUNAME},1.3.6.1.4.1.9.6.1.101.83.1.2.1.2]
+      key: cisco.c1200.psu.discovery
+      delay: 6h
+      description: Descobre fontes de alimentacao reportadas pelo equipamento.
+      item_prototypes:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000402
+        name: 'Fonte {#PSUNAME}: status operacional'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.4.1.9.6.1.101.83.1.2.1.3.{#SNMPINDEX}
+        key: cisco.c1200.psu.oper.status[{#SNMPINDEX}]
+        delay: 1m
+        history: 30d
+        trends: '0'
+        valuemap:
+          name: Cisco Catalyst 1200 environmental status
+        description: 'Status operacional da fonte. Valor normal observado: 1.'
+        tags:
+        - tag: componente
+          value: fonte
+        trigger_prototypes:
+        - uuid: 9a8e8b0fbd1a48d7b070e75c12000502
+          expression: last(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.psu.oper.status[{#SNMPINDEX}])<>1 and last(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.psu.oper.status[{#SNMPINDEX}])<>5
+          name: Fonte {#PSUNAME} com status anormal
+          priority: WARNING
+          description: A fonte saiu do estado normal ou foi reportada como ausente. Validar se o modelo possui segunda fonte fisica.
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000403
+        name: 'Fonte {#PSUNAME}: tipo/estado auxiliar'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.4.1.9.6.1.101.83.1.2.1.4.{#SNMPINDEX}
+        key: cisco.c1200.psu.aux.status[{#SNMPINDEX}]
+        delay: 5m
+        history: 30d
+        trends: '0'
+        description: Campo auxiliar da tabela ambiental de fontes. Mantido para diagnostico comparativo.
+        tags:
+        - tag: componente
+          value: fonte
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000303
+      name: 'Cisco: discovery de sensores termicos'
+      type: SNMP_AGENT
+      snmp_oid: discovery[{#TEMPVALUE},1.3.6.1.4.1.9.6.1.101.83.2.1.1.1.4,{#TEMPSTATUS},1.3.6.1.4.1.9.6.1.101.83.2.1.1.1.5]
+      key: cisco.c1200.temperature.discovery
+      delay: 6h
+      description: Descobre sensores termicos internos. O nome do sensor nao e exposto nesse modelo, por isso o indice SNMP e usado.
+      item_prototypes:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000404
+        name: 'Sensor termico {#SNMPINDEX}: temperatura'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.4.1.9.6.1.101.83.2.1.1.1.4.{#SNMPINDEX}
+        key: cisco.c1200.temperature.value[{#SNMPINDEX}]
+        delay: 1m
+        history: 30d
+        trends: 365d
+        units: C
+        description: Temperatura interna em Celsius.
+        tags:
+        - tag: componente
+          value: temperatura
+        trigger_prototypes:
+        - uuid: 9a8e8b0fbd1a48d7b070e75c12000503
+          expression: avg(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.temperature.value[{#SNMPINDEX}],5m)>{$CISCO.C1200.TEMP.WARN}
+          name: 'Sensor termico {#SNMPINDEX}: temperatura elevada'
+          priority: WARNING
+          description: Temperatura acima do limite preventivo por 5 minutos. Validar ventilacao do rack e ambiente.
+        - uuid: 9a8e8b0fbd1a48d7b070e75c12000504
+          expression: avg(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.temperature.value[{#SNMPINDEX}],5m)>{$CISCO.C1200.TEMP.HIGH}
+          name: 'Sensor termico {#SNMPINDEX}: temperatura critica'
+          priority: HIGH
+          description: Temperatura acima do limite alto por 5 minutos. Avaliar acao imediata para evitar falha.
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000405
+        name: 'Sensor termico {#SNMPINDEX}: status'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.4.1.9.6.1.101.83.2.1.1.1.5.{#SNMPINDEX}
+        key: cisco.c1200.temperature.status[{#SNMPINDEX}]
+        delay: 1m
+        history: 30d
+        trends: '0'
+        valuemap:
+          name: Cisco Catalyst 1200 environmental status
+        description: 'Status do sensor termico. Valor normal observado: 1.'
+        tags:
+        - tag: componente
+          value: temperatura
+        trigger_prototypes:
+        - uuid: 9a8e8b0fbd1a48d7b070e75c12000505
+          expression: last(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.temperature.status[{#SNMPINDEX}])<>1
+          name: Sensor termico {#SNMPINDEX} com status anormal
+          priority: WARNING
+          description: O sensor termico saiu do estado normal.
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000406
+        name: 'Sensor termico {#SNMPINDEX}: limite reportado'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.4.1.9.6.1.101.83.2.1.1.1.8.{#SNMPINDEX}
+        key: cisco.c1200.temperature.threshold[{#SNMPINDEX}]
+        delay: 1h
+        history: 30d
+        trends: 365d
+        units: C
+        description: Limite de temperatura reportado pelo equipamento.
+        tags:
+        - tag: componente
+          value: temperatura
+      graph_prototypes:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000601
+        name: 'Sensor termico {#SNMPINDEX}: temperatura'
+        graph_items:
+        - color: F63100
+          item:
+            host: Template Cisco Catalyst 1200 SNMP
+            key: cisco.c1200.temperature.value[{#SNMPINDEX}]
+        - sortorder: '1'
+          color: 2774A4
+          item:
+            host: Template Cisco Catalyst 1200 SNMP
+            key: cisco.c1200.temperature.threshold[{#SNMPINDEX}]
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000304
+      name: 'Cisco: discovery de interfaces'
+      type: SNMP_AGENT
+      snmp_oid: discovery[{#IFDESCR},1.3.6.1.2.1.2.2.1.2,{#IFTYPE},1.3.6.1.2.1.2.2.1.3,{#IFADMINSTATUS},1.3.6.1.2.1.2.2.1.7,{#IFOPERSTATUS},1.3.6.1.2.1.2.2.1.8,{#IFNAME},1.3.6.1.2.1.31.1.1.1.1,{#IFALIAS},1.3.6.1.2.1.31.1.1.1.18]
+      key: cisco.c1200.net.if.discovery
+      delay: 1h
+      description: Descobre portas fisicas GigabitEthernet e Port-Channel para graficos de trafego, erros e disponibilidade.
+      filter:
+        evaltype: AND
+        conditions:
+        - macro: '{#IFADMINSTATUS}'
+          value: ^1$
+          formulaid: A
+        - macro: '{#IFDESCR}'
+          value: ^(GigabitEthernet|Port-Channel)
+          formulaid: B
+      item_prototypes:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000407
+        name: 'Interface {#IFNAME}: descricao'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.2.1.2.2.1.2.{#SNMPINDEX}
+        key: cisco.c1200.net.if.descr[{#SNMPINDEX}]
+        delay: 1h
+        history: 7d
+        trends: '0'
+        value_type: TEXT
+        description: Descricao da interface conforme IF-MIB.
+        tags:
+        - tag: componente
+          value: interface
+        - tag: interface
+          value: '{#IFNAME}'
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000408
+        name: 'Interface {#IFNAME}: status operacional'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.2.1.2.2.1.8.{#SNMPINDEX}
+        key: cisco.c1200.net.if.status[{#SNMPINDEX}]
+        delay: 1m
+        history: 30d
+        trends: '0'
+        valuemap:
+          name: IF-MIB::ifOperStatus
+        description: Estado operacional da porta. Portas administrativamente ativas e down podem indicar cabo, equipamento remoto ou uplink indisponivel.
+        tags:
+        - tag: componente
+          value: interface
+        - tag: interface
+          value: '{#IFNAME}'
+        trigger_prototypes:
+        - uuid: 9a8e8b0fbd1a48d7b070e75c12000506
+          expression: last(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.net.if.status[{#SNMPINDEX}])=2
+          name: 'Interface {#IFNAME}: link down'
+          priority: AVERAGE
+          description: Interface administrativamente ativa esta down. Confirmar se e porta critica antes de notificar em escala.
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000409
+        name: 'Interface {#IFNAME}: velocidade'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.2.1.31.1.1.1.15.{#SNMPINDEX}
+        key: cisco.c1200.net.if.speed[{#SNMPINDEX}]
+        delay: 1h
+        history: 7d
+        trends: 365d
+        units: bps
+        preprocessing:
+        - type: MULTIPLIER
+          parameters:
+          - '1000000'
+        tags:
+        - tag: componente
+          value: interface
+        - tag: interface
+          value: '{#IFNAME}'
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000410
+        name: 'Interface {#IFNAME}: trafego recebido'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.2.1.31.1.1.1.6.{#SNMPINDEX}
+        key: cisco.c1200.net.if.in[{#SNMPINDEX}]
+        delay: 1m
+        history: 30d
+        trends: 365d
+        units: bps
+        preprocessing:
+        - type: CHANGE_PER_SECOND
+          parameters:
+          - ''
+        - type: MULTIPLIER
+          parameters:
+          - '8'
+        tags:
+        - tag: componente
+          value: interface
+        - tag: interface
+          value: '{#IFNAME}'
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000411
+        name: 'Interface {#IFNAME}: trafego enviado'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.2.1.31.1.1.1.10.{#SNMPINDEX}
+        key: cisco.c1200.net.if.out[{#SNMPINDEX}]
+        delay: 1m
+        history: 30d
+        trends: 365d
+        units: bps
+        preprocessing:
+        - type: CHANGE_PER_SECOND
+          parameters:
+          - ''
+        - type: MULTIPLIER
+          parameters:
+          - '8'
+        tags:
+        - tag: componente
+          value: interface
+        - tag: interface
+          value: '{#IFNAME}'
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000412
+        name: 'Interface {#IFNAME}: erros recebidos'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.2.1.2.2.1.14.{#SNMPINDEX}
+        key: cisco.c1200.net.if.in.errors[{#SNMPINDEX}]
+        delay: 1m
+        history: 30d
+        trends: 365d
+        preprocessing:
+        - type: CHANGE_PER_SECOND
+          parameters:
+          - ''
+        tags:
+        - tag: componente
+          value: interface
+        - tag: interface
+          value: '{#IFNAME}'
+        trigger_prototypes:
+        - uuid: 9a8e8b0fbd1a48d7b070e75c12000507
+          expression: min(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.net.if.in.errors[{#SNMPINDEX}],5m)>{$CISCO.C1200.IF.ERRORS.WARN}
+          name: 'Interface {#IFNAME}: erros de entrada'
+          priority: WARNING
+          description: Erros de entrada acima do limite. Validar patch cord, transceiver, duplex e qualidade do enlace.
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000413
+        name: 'Interface {#IFNAME}: erros enviados'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.2.1.2.2.1.20.{#SNMPINDEX}
+        key: cisco.c1200.net.if.out.errors[{#SNMPINDEX}]
+        delay: 1m
+        history: 30d
+        trends: 365d
+        preprocessing:
+        - type: CHANGE_PER_SECOND
+          parameters:
+          - ''
+        tags:
+        - tag: componente
+          value: interface
+        - tag: interface
+          value: '{#IFNAME}'
+        trigger_prototypes:
+        - uuid: 9a8e8b0fbd1a48d7b070e75c12000508
+          expression: min(/Template Cisco Catalyst 1200 SNMP/cisco.c1200.net.if.out.errors[{#SNMPINDEX}],5m)>{$CISCO.C1200.IF.ERRORS.WARN}
+          name: 'Interface {#IFNAME}: erros de saida'
+          priority: WARNING
+          description: Erros de saida acima do limite. Validar enlace, modulo optico e equipamento conectado.
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000414
+        name: 'Interface {#IFNAME}: descartes recebidos'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.2.1.2.2.1.13.{#SNMPINDEX}
+        key: cisco.c1200.net.if.in.discards[{#SNMPINDEX}]
+        delay: 1m
+        history: 30d
+        trends: 365d
+        preprocessing:
+        - type: CHANGE_PER_SECOND
+          parameters:
+          - ''
+        tags:
+        - tag: componente
+          value: interface
+        - tag: interface
+          value: '{#IFNAME}'
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000415
+        name: 'Interface {#IFNAME}: descartes enviados'
+        type: SNMP_AGENT
+        snmp_oid: 1.3.6.1.2.1.2.2.1.19.{#SNMPINDEX}
+        key: cisco.c1200.net.if.out.discards[{#SNMPINDEX}]
+        delay: 1m
+        history: 30d
+        trends: 365d
+        preprocessing:
+        - type: CHANGE_PER_SECOND
+          parameters:
+          - ''
+        tags:
+        - tag: componente
+          value: interface
+        - tag: interface
+          value: '{#IFNAME}'
+      graph_prototypes:
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000602
+        name: 'Interface {#IFNAME}: trafego'
+        graph_items:
+        - color: 1A7C11
+          item:
+            host: Template Cisco Catalyst 1200 SNMP
+            key: cisco.c1200.net.if.in[{#SNMPINDEX}]
+        - sortorder: '1'
+          color: 2774A4
+          item:
+            host: Template Cisco Catalyst 1200 SNMP
+            key: cisco.c1200.net.if.out[{#SNMPINDEX}]
+      - uuid: 9a8e8b0fbd1a48d7b070e75c12000603
+        name: 'Interface {#IFNAME}: qualidade'
+        graph_items:
+        - color: F63100
+          item:
+            host: Template Cisco Catalyst 1200 SNMP
+            key: cisco.c1200.net.if.in.errors[{#SNMPINDEX}]
+        - sortorder: '1'
+          color: BF00FF
+          item:
+            host: Template Cisco Catalyst 1200 SNMP
+            key: cisco.c1200.net.if.out.errors[{#SNMPINDEX}]
+        - sortorder: '2'
+          color: FF8C00
+          item:
+            host: Template Cisco Catalyst 1200 SNMP
+            key: cisco.c1200.net.if.in.discards[{#SNMPINDEX}]
+        - sortorder: '3'
+          color: 6C59DC
+          item:
+            host: Template Cisco Catalyst 1200 SNMP
+            key: cisco.c1200.net.if.out.discards[{#SNMPINDEX}]
+    valuemaps:
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000701
+      name: Cisco Catalyst 1200 environmental status
+      mappings:
+      - value: '1'
+        newvalue: normal
+      - value: '2'
+        newvalue: warning
+      - value: '3'
+        newvalue: critical
+      - value: '4'
+        newvalue: shutdown
+      - value: '5'
+        newvalue: notPresent
+      - value: '6'
+        newvalue: notFunctioning
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000702
+      name: Cisco Catalyst 1200 temperature monitor status
+      mappings:
+      - value: '1'
+        newvalue: ok
+      - value: '2'
+        newvalue: acima do limite de alerta
+      - value: '3'
+        newvalue: acima do limite critico
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000703
+      name: Cisco Catalyst 1200 system LED
+      mappings:
+      - value: '1'
+        newvalue: nenhum
+      - value: '2'
+        newvalue: verde
+      - value: '3'
+        newvalue: ambar
+      - value: '4'
+        newvalue: azul
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000704
+      name: Service state
+      mappings:
+      - value: '0'
+        newvalue: indisponivel
+      - value: '1'
+        newvalue: disponivel
+    - uuid: 9a8e8b0fbd1a48d7b070e75c12000705
+      name: IF-MIB::ifOperStatus
+      mappings:
+      - value: '1'
+        newvalue: up
+      - value: '2'
+        newvalue: down
+      - value: '3'
+        newvalue: testing
+      - value: '4'
+        newvalue: unknown
+      - value: '5'
+        newvalue: dormant
+      - value: '6'
+        newvalue: notPresent
+      - value: '7'
+        newvalue: lowerLayerDown
